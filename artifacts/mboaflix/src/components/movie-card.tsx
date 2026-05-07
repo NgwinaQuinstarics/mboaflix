@@ -65,8 +65,8 @@ export function MovieCard({
             <div className="flex items-center gap-2 text-xs text-white/80 mb-1">
               {movie.rating && (
                 <span className="flex items-center gap-1">
-                  <Star className="h-3 w-3 fill-yellow-400 text-yellow-400" />
-                  {movie.rating.toFixed(1)}
+                  <Star className="h-3 w-3" style={{ fill: "#FCD116", color: "#FCD116" }} />
+                  <span style={{ color: "#FCD116" }}>{movie.rating.toFixed(1)}</span>
                 </span>
               )}
               {movie.duration && (
@@ -80,7 +80,7 @@ export function MovieCard({
 
           {movie.featured && (
             <div className="absolute top-2 left-2">
-              <span className="bg-primary text-primary-foreground text-xs font-bold px-2 py-0.5 rounded">
+              <span className="text-xs font-bold px-2 py-0.5 rounded" style={{ background: "#007A5E", color: "#fff" }}>
                 Featured
               </span>
             </div>
@@ -124,7 +124,7 @@ export function MovieCard({
         <div className="flex items-center gap-2 mt-0.5">
           <span className="text-xs text-muted-foreground">{movie.year}</span>
           <span className="text-xs text-muted-foreground">·</span>
-          <span className="text-xs text-primary font-medium">{movie.genre}</span>
+          <span className="text-xs font-semibold" style={{ color: "#CE1126" }}>{movie.genre}</span>
         </div>
       </div>
     </motion.div>

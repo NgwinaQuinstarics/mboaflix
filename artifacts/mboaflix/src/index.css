@@ -69,7 +69,10 @@
   --radius: .5rem; /* 8px */
 }
 
-/* Force dark mode everywhere as it's a cinematic app */
+/* Mboaflix — Cameroon national colors on a Netflix-dark canvas
+   Green  #007A5E → HSL 162 100% 24%  (primary, like Netflix red)
+   Red    #CE1126 → HSL 352 85% 44%   (secondary accent)
+   Yellow #FCD116 → HSL  47 97% 53%   (highlight / star) */
 :root {
   --button-outline: rgba(255,255,255, .10);
   --badge-outline: rgba(255,255,255, .05);
@@ -79,49 +82,54 @@
   --elevate-1: rgba(255,255,255, .04);
   --elevate-2: rgba(255,255,255, .09);
 
-  /* Very dark, near black background */
-  --background: 0 0% 4%;
-  --foreground: 0 0% 95%;
+  /* Netflix-dark background */
+  --background: 0 0% 8%;
+  --foreground: 0 0% 96%;
 
-  /* Dark slate borders */
-  --border: 0 0% 15%;
-  
-  --card: 0 0% 6%;
-  --card-foreground: 0 0% 95%;
-  --card-border: 0 0% 12%;
+  --border: 0 0% 18%;
 
-  --popover: 0 0% 6%;
-  --popover-foreground: 0 0% 95%;
-  --popover-border: 0 0% 12%;
+  --card: 0 0% 11%;
+  --card-foreground: 0 0% 96%;
+  --card-border: 0 0% 16%;
 
-  /* Warm cinematic orange */
-  --primary: 28 100% 45%;
+  --popover: 0 0% 11%;
+  --popover-foreground: 0 0% 96%;
+  --popover-border: 0 0% 16%;
+
+  /* Cameroon Green — primary brand color */
+  --primary: 162 100% 29%;
   --primary-foreground: 0 0% 100%;
 
-  /* Vibrant green accent */
-  --secondary: 145 100% 39%;
+  /* Cameroon Red — secondary / danger */
+  --secondary: 352 85% 44%;
   --secondary-foreground: 0 0% 100%;
 
-  --muted: 0 0% 15%;
-  --muted-foreground: 0 0% 65%;
+  --muted: 0 0% 18%;
+  --muted-foreground: 0 0% 60%;
 
-  --accent: 28 100% 45%;
-  --accent-foreground: 0 0% 100%;
+  /* Cameroon Yellow — accent / highlight */
+  --accent: 47 97% 53%;
+  --accent-foreground: 0 0% 8%;
 
-  --destructive: 0 84.2% 60.2%;
-  --destructive-foreground: 210 40% 98%;
+  --destructive: 352 85% 44%;
+  --destructive-foreground: 0 0% 100%;
 
-  --input: 0 0% 15%;
-  --ring: 28 100% 45%;
+  --input: 0 0% 18%;
+  --ring: 162 100% 29%;
 
-  --sidebar: 0 0% 6%;
-  --sidebar-foreground: 0 0% 95%;
-  --sidebar-border: 0 0% 12%;
-  --sidebar-primary: 28 100% 45%;
+  --sidebar: 0 0% 11%;
+  --sidebar-foreground: 0 0% 96%;
+  --sidebar-border: 0 0% 16%;
+  --sidebar-primary: 162 100% 29%;
   --sidebar-primary-foreground: 0 0% 100%;
-  --sidebar-accent: 0 0% 15%;
-  --sidebar-accent-foreground: 0 0% 95%;
-  --sidebar-ring: 28 100% 45%;
+  --sidebar-accent: 0 0% 18%;
+  --sidebar-accent-foreground: 0 0% 96%;
+  --sidebar-ring: 162 100% 29%;
+
+  /* Cameroon flag stripe CSS variables for decorative use */
+  --cmr-green: #007A5E;
+  --cmr-red: #CE1126;
+  --cmr-yellow: #FCD116;
 }
 
 @layer base {

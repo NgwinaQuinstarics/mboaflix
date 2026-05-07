@@ -100,7 +100,7 @@ export default function BrowsePage() {
               transition={{ duration: 0.6 }}
               className="max-w-lg"
             >
-              <span className="bg-primary text-primary-foreground text-xs font-bold px-2 py-0.5 rounded mb-3 inline-block uppercase tracking-wider">
+              <span className="text-xs font-bold px-2 py-0.5 rounded mb-3 inline-block uppercase tracking-wider" style={{ background: "#007A5E", color: "#fff" }}>
                 Featured
               </span>
               <h1 className="text-4xl sm:text-5xl font-extrabold text-white mb-2 leading-tight">
@@ -251,7 +251,7 @@ export default function BrowsePage() {
                         <div className="flex items-center gap-1.5 text-xs text-muted-foreground mt-0.5">
                           <span>{movie.year}</span>
                           <span>·</span>
-                          <span className="text-primary">{movie.genre}</span>
+                          <span className="font-semibold" style={{ color: "#CE1126" }}>{movie.genre}</span>
                         </div>
                       </div>
                     </div>

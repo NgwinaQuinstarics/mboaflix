@@ -29,7 +29,14 @@ export default function LandingPage() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="fixed top-0 left-0 right-0 z-50 px-4 sm:px-8 py-4 flex items-center justify-between">
+      <header className="fixed top-0 left-0 right-0 z-50">
+        {/* Cameroon tricolor stripe */}
+        <div className="h-[3px] flex">
+          <div className="flex-1" style={{ background: "#007A5E" }} />
+          <div className="flex-1" style={{ background: "#CE1126" }} />
+          <div className="flex-1" style={{ background: "#FCD116" }} />
+        </div>
+        <div className="px-4 sm:px-8 py-4 flex items-center justify-between bg-gradient-to-b from-background/90 to-transparent backdrop-blur-sm">
         <img src="/logo.svg" alt="Mboaflix" className="h-9 w-auto" />
         <div className="flex items-center gap-3">
           <Link href="/sign-in">
@@ -38,10 +45,11 @@ export default function LandingPage() {
             </Button>
           </Link>
           <Link href="/sign-up">
-            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground" data-testid="link-sign-up">
+            <Button className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold" data-testid="link-sign-up">
               Get Started
             </Button>
           </Link>
+        </div>
         </div>
       </header>
 
@@ -65,7 +73,7 @@ export default function LandingPage() {
             className="max-w-xl"
           >
             <div className="flex items-center gap-2 mb-4">
-              <span className="bg-primary/20 text-primary text-xs font-bold px-3 py-1 rounded-full border border-primary/30 uppercase tracking-wider">
+              <span className="text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider border" style={{ background: "rgba(0,122,94,0.2)", color: "#00C27A", borderColor: "rgba(0,122,94,0.4)" }}>
                 Cameroon's #1 Cinema
               </span>
             </div>

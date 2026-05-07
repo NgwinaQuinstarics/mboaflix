@@ -1,10 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 120" width="400" height="120">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 110" width="440" height="110">
   <defs>
-    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#E65100" />
-      <stop offset="100%" stop-color="#FFB300" />
+    <!-- Green underline bar (Cameroon flag stripe) -->
+    <linearGradient id="textGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#009B6A" />
+      <stop offset="40%" stop-color="#00C27A" />
+      <stop offset="100%" stop-color="#FCD116" />
+    </linearGradient>
+    <!-- Flag-stripe gradient for the accent bar -->
+    <linearGradient id="flagGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#007A5E" />
+      <stop offset="33%"  stop-color="#007A5E" />
+      <stop offset="33%"  stop-color="#CE1126" />
+      <stop offset="66%"  stop-color="#CE1126" />
+      <stop offset="66%"  stop-color="#FCD116" />
+      <stop offset="100%" stop-color="#FCD116" />
     </linearGradient>
   </defs>
-  <text x="20" y="85" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-weight="900" font-size="80" fill="url(#grad)" letter-spacing="-2">MBOAFLIX</text>
-  <path d="M 20 100 L 150 100" stroke="#00C853" stroke-width="4" stroke-linecap="round" />
+  <!-- Main wordmark -->
+  <text x="18" y="80"
+    font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif"
+    font-weight="900"
+    font-size="78"
+    fill="url(#textGrad)"
+    letter-spacing="-2">MBOAFLIX</text>
+  <!-- Cameroon tricolor stripe below -->
+  <rect x="18" y="92" width="404" height="6" rx="3" fill="url(#flagGrad)" />
+  <!-- Star dot on the letter O (decorative, Cameroon flag star) -->
+  <polygon points="224,10 228,22 241,22 231,29 234,42 224,35 214,42 217,29 207,22 220,22"
+    fill="#FCD116" opacity="0.9" />
 </svg>

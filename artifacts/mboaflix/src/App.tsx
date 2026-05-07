@@ -43,14 +43,14 @@ const clerkAppearance = {
     logoImageUrl: `${window.location.origin}${basePath}/logo.svg`,
   },
   variables: {
-    colorPrimary: "hsl(28 100% 45%)", // Primary Orange
-    colorForeground: "hsl(0 0% 95%)",
-    colorMutedForeground: "hsl(0 0% 65%)",
-    colorDanger: "hsl(0 84.2% 60.2%)",
-    colorBackground: "hsl(0 0% 6%)",
-    colorInput: "hsl(0 0% 15%)",
-    colorInputForeground: "hsl(0 0% 95%)",
-    colorNeutral: "hsl(0 0% 15%)",
+    colorPrimary: "#007A5E",        // Cameroon Green
+    colorForeground: "hsl(0 0% 96%)",
+    colorMutedForeground: "hsl(0 0% 60%)",
+    colorDanger: "#CE1126",         // Cameroon Red
+    colorBackground: "hsl(0 0% 11%)",
+    colorInput: "hsl(0 0% 18%)",
+    colorInputForeground: "hsl(0 0% 96%)",
+    colorNeutral: "hsl(0 0% 18%)",
     fontFamily: "'Inter', sans-serif",
     borderRadius: "0.5rem",
   },

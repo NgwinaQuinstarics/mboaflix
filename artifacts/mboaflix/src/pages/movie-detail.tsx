@@ -148,8 +148,8 @@ export default function MovieDetailPage() {
 
             <div className="flex flex-wrap items-center gap-3 mb-5">
               {movie.rating && (
-                <span className="flex items-center gap-1.5 bg-yellow-500/20 text-yellow-400 px-3 py-1 rounded-full text-sm font-semibold border border-yellow-500/30">
-                  <Star className="h-3.5 w-3.5 fill-yellow-400" />
+                <span className="flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-semibold border" style={{ background: "rgba(252,209,22,0.15)", color: "#FCD116", borderColor: "rgba(252,209,22,0.3)" }}>
+                  <Star className="h-3.5 w-3.5" style={{ fill: "#FCD116", color: "#FCD116" }} />
                   {movie.rating.toFixed(1)}
                 </span>
               )}
@@ -163,7 +163,7 @@ export default function MovieDetailPage() {
                   {movie.duration} min
                 </span>
               )}
-              <span className="bg-primary/20 text-primary text-sm font-medium px-3 py-1 rounded-full border border-primary/30">
+              <span className="text-sm font-semibold px-3 py-1 rounded-full border" style={{ background: "rgba(206,17,38,0.15)", color: "#CE1126", borderColor: "rgba(206,17,38,0.3)" }}>
                 {movie.genre}
               </span>
               {movie.language && (
