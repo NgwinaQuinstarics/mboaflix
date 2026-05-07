@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Mboaflix"
+version = "1.0.0"
+id = "artifacts/mboaflix"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 24293
+
+[services.development]
+run = "pnpm --filter @workspace/mboaflix run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/mboaflix", "run", "build" ]
+publicDir = "artifacts/mboaflix/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "24293"
+BASE_PATH = "/"
