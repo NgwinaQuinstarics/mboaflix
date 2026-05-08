@@ -1,9 +1,10 @@
 import { Link, useLocation } from "wouter";
 import { useUser, useClerk, Show } from "@clerk/react";
-import { Film, Bookmark, Sparkles, LogOut, Menu, X } from "lucide-react";
+import { Film, Bookmark, Sparkles, LogOut, Menu, X, Moon, Sun } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { useTheme } from "@/hooks/use-theme";
 
 interface LayoutProps {
   children: React.ReactNode;
@@ -14,6 +15,7 @@ export function Layout({ children }: LayoutProps) {
   const { user } = useUser();
   const { signOut } = useClerk();
   const [menuOpen, setMenuOpen] = useState(false);
+  const { theme, toggle } = useTheme();
 
   const navLinks = [
     { href: "/browse", label: "Browse", icon: Film },
@@ -56,6 +58,17 @@ export function Layout({ children }: LayoutProps) {
             </nav>
 
             <div className="hidden md:flex items-center gap-3">
+              {/* Dark / Light mode toggle */}
+              <button
+                onClick={toggle}
+                className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
+                aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+                title={theme === "dark" ? "Light mode" : "Dark mode"}
+                data-testid="button-theme-toggle"
+              >
+                {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              </button>
+
               <Show when="signed-in">
                 <div className="flex items-center gap-3">
                   <div className="flex items-center gap-2">
@@ -85,13 +98,23 @@ export function Layout({ children }: LayoutProps) {
               </Show>
             </div>
 
-            <button
-              className="md:hidden text-muted-foreground hover:text-foreground"
-              onClick={() => setMenuOpen(!menuOpen)}
-              data-testid="button-menu-toggle"
-            >
-              {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            <div className="flex items-center gap-2 md:hidden">
+              {/* Theme toggle visible on mobile too */}
+              <button
+                onClick={toggle}
+                className="p-2 rounded-lg text-muted-foreground hover:text-foreground transition-colors"
+                aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+              >
+                {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+              </button>
+              <button
+                className="text-muted-foreground hover:text-foreground"
+                onClick={() => setMenuOpen(!menuOpen)}
+                data-testid="button-menu-toggle"
+              >
+                {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
+            </div>
           </div>
         </div>
 

@@ -132,6 +132,60 @@
   --cmr-yellow: #FCD116;
 }
 
+/* =========================================================
+   LIGHT MODE overrides — applied when <html> has class="light"
+   ========================================================= */
+.light {
+  --button-outline: rgba(0,0,0, .12);
+  --badge-outline: rgba(0,0,0, .06);
+  --elevate-1: rgba(0,0,0, .04);
+  --elevate-2: rgba(0,0,0, .08);
+
+  /* Warm off-white background */
+  --background: 40 30% 97%;
+  --foreground: 0 0% 10%;
+
+  --border: 0 0% 82%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 0 0% 10%;
+  --card-border: 0 0% 88%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 0 0% 10%;
+  --popover-border: 0 0% 88%;
+
+  /* Cameroon Green — keep as primary */
+  --primary: 162 100% 24%;
+  --primary-foreground: 0 0% 100%;
+
+  /* Cameroon Red — secondary */
+  --secondary: 352 85% 44%;
+  --secondary-foreground: 0 0% 100%;
+
+  --muted: 0 0% 92%;
+  --muted-foreground: 0 0% 45%;
+
+  /* Cameroon Yellow — accent */
+  --accent: 47 97% 48%;
+  --accent-foreground: 0 0% 8%;
+
+  --destructive: 352 85% 44%;
+  --destructive-foreground: 0 0% 100%;
+
+  --input: 0 0% 90%;
+  --ring: 162 100% 24%;
+
+  --sidebar: 0 0% 97%;
+  --sidebar-foreground: 0 0% 10%;
+  --sidebar-border: 0 0% 88%;
+  --sidebar-primary: 162 100% 24%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 0 0% 92%;
+  --sidebar-accent-foreground: 0 0% 10%;
+  --sidebar-ring: 162 100% 24%;
+}
+
 @layer base {
   * {
     @apply border-border;
