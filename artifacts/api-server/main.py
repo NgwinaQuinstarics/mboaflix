@@ -132,6 +132,76 @@ def healthz():
 # Movies — IMPORTANT: specific routes before /{id}
 # ---------------------------------------------------------------------------
 
+@app.get("/api/movies/search")
+def search_movies(
+    q: str = Query(..., min_length=1, description="Search query"),
+    limit: int = Query(20, ge=1, le=100),
+    db: Session = Depends(get_db),
+):
+    """
+    Full-text fuzzy search across title, director, description, and language.
+    Results are ranked by relevance:
+      1. Exact title match
+      2. Title starts with query
+      3. Title contains query
+      4. Director contains query
+      5. Language contains query
+      6. Description contains query
+    Each result includes a `matchedFields` list so the UI can highlight which
+    fields matched.
+    """
+    term = q.strip()
+    like = f"%{term}%"
+    starts = f"{term}%"
+
+    rows = db.execute(
+        text("""
+            SELECT *,
+                CASE
+                    WHEN LOWER(title) = LOWER(:term)          THEN 1
+                    WHEN LOWER(title) LIKE LOWER(:starts)     THEN 2
+                    WHEN LOWER(title) LIKE LOWER(:like)       THEN 3
+                    WHEN LOWER(director) LIKE LOWER(:like)    THEN 4
+                    WHEN LOWER(language) LIKE LOWER(:like)    THEN 5
+                    WHEN LOWER(description) LIKE LOWER(:like) THEN 6
+                    ELSE 7
+                END AS relevance_rank
+            FROM movies
+            WHERE
+                LOWER(title)       LIKE LOWER(:like)
+                OR LOWER(director) LIKE LOWER(:like)
+                OR LOWER(language) LIKE LOWER(:like)
+                OR LOWER(description) LIKE LOWER(:like)
+            ORDER BY relevance_rank, rating DESC NULLS LAST
+            LIMIT :limit
+        """),
+        {"term": term, "like": like, "starts": starts, "limit": limit},
+    ).fetchall()
+
+    results = []
+    for r in rows:
+        matched_fields = []
+        t = term.lower()
+        if t in (r.title or "").lower():
+            matched_fields.append("title")
+        if t in (r.director or "").lower():
+            matched_fields.append("director")
+        if t in (r.language or "").lower():
+            matched_fields.append("language")
+        if t in (r.description or "").lower():
+            matched_fields.append("description")
+
+        movie = row_to_movie(r)
+        movie["matchedFields"] = matched_fields
+        results.append(movie)
+
+    return {
+        "query": term,
+        "total": len(results),
+        "results": results,
+    }
+
+
 @app.get("/api/movies/featured")
 def get_featured_movies(db: Session = Depends(get_db)):
     rows = db.execute(
