@@ -1,0 +1,129 @@
+Build a complete Python desktop application called “MBOA FLIX” using CustomTkinter.
+
+PROJECT GOAL:
+Create a modern African-inspired streaming/movie application interface that reflects Cameroon/MBOA culture with animations, sidebar navigation, movie posters, and searchable movie/music content.
+
+REQUIREMENTS:
+- Use Python
+- Use CustomTkinter for UI
+- Use Pillow for image handling
+- Use JSON for movie/music storage
+- Use animated GIF support
+- Use dark mode
+- Build everything in a clean modular structure
+
+CREATE THIS PROJECT STRUCTURE:
+
+mboa_flix/
+│
+├── main.py
+├── movies.json
+├── music.json
+├── assets/
+│   ├── bg.jpg
+│   ├── poster1.gif
+│   ├── poster2.gif
+│   ├── logo.png
+│
+├── components/
+│   ├── sidebar.py
+│   ├── header.py
+│   ├── content.py
+│   ├── moviecard.py
+│
+└── README.md
+
+DESIGN REQUIREMENTS:
+The application must reflect African/Cameroonian cinema aesthetics.
+
+COLOR THEME:
+- Background: #121212
+- Sidebar: #1E1E1E
+- Accent Green: #2ECC71
+- Gold Accent: #F1C40F
+- Red Accent: #E74C3C
+- White text
+
+UI LAYOUT:
+1. Left sidebar navigation
+2. Top header section
+3. Main central content area
+4. Search bar
+5. Animated movie poster section
+6. Dynamic movie cards
+
+SIDEBAR MUST CONTAIN:
+- Logo/title “🎬 MBOA FLIX”
+- Home
+- Movies
+- Music
+- Culture
+- Favorites
+- Settings
+
+HEADER MUST CONTAIN:
+- Welcome title
+- Subtitle about African cinema
+- Search entry
+
+MAIN CONTENT AREA:
+- Display animated GIF posters
+- Show movie cards loaded from movies.json
+- Cards should display:
+  - title
+  - genre
+  - year
+
+MOVIE CARD DESIGN:
+- Rounded corners
+- Dark theme
+- Hover effect if possible
+- Clean spacing
+
+GIF REQUIREMENT:
+Create functionality to load and animate GIF posters using Pillow/ImageTk.
+
+JSON REQUIREMENT:
+Generate sample movies.json with at least 8 African-inspired movie titles.
+
+Example format:
+[
+  {
+    "title": "Mboa Rising",
+    "genre": "Sci-Fi",
+    "year": 2026
+  }
+]
+
+Also create music.json with sample Afrobeat/African music entries.
+
+SEARCH FUNCTIONALITY:
+- User can search movie titles
+- Dynamically filter displayed movies
+
+TECHNICAL REQUIREMENTS:
+- Use classes where appropriate
+- Keep code modular
+- Add comments explaining important sections
+- Ensure app runs from main.py
+
+WINDOW SETTINGS:
+- Size: 1200x700
+- Dark mode enabled
+- Responsive resizing
+
+ANIMATION REQUIREMENT:
+The GIF posters must continuously animate in the main display section.
+
+README:
+Generate a README explaining:
+- project purpose
+- technologies used
+- how to run the app
+
+DEPENDENCIES:
+Include instructions to install:
+pip install customtkinter pillow
+
+FINAL GOAL:
+The final result should look like a modern Netflix-style African streaming platform with smooth UI and animated content inspired by Cameroon/MBOA culture.
